@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cozy Spa Store | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* Body & Fonts */
+body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  background: #fef6f0;
+  color: #4b3f3f;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #eec9c9;
+  padding: 15px 40px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+nav h2 {
+  font-family: 'Pacifico', cursive;
+  margin: 0;
+  font-size: 1.8rem;
+}
+nav a {
+  text-decoration: none;
+  color: #4b3f3f;
+  margin-left: 20px;
+  font-weight: 600;
+}
+nav a:hover {
+  color: #6e4e4e;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  max-width: 1000px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.carousel img {
+  width: 100%;
+  display: none;
+}
+.carousel img.active {
+  display: block;
+}
+.carousel-buttons {
+  position: absolute;
+  width: 100%;
+  top: 45%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+.carousel-buttons button {
+  background: rgba(255,255,255,0.7);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.carousel-buttons button:hover {
+  background: rgba(255,255,255,0.9);
+}
+
+/* Products Grid */
+section.products {
+  max-width: 1000px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+  gap: 20px;
+}
+.product-card {
+  background: #fff6f3;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  padding: 20px;
+  text-align: center;
+  transition: 0.3s;
+}
+.product-card:hover {
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+.product-card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+.product-card h3 {
+  margin: 10px 0 5px 0;
+}
+.product-card p {
+  margin: 5px 0;
+  color: #6e4e4e;
+}
+.product-card button {
+  margin-top: 10px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 50px;
+  background: #e3c6c6;
+  color: #4b3f3f;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.product-card button:hover {
+  background: #d8b3b3;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #7a5e5e;
+  font-size: 0.9rem;
+  margin-top: 40px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  nav {flex-direction: column; gap:10px;}
+  nav a {margin-left:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <h2>Cozy Spa</h2>
+  <div>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- Carousel -->
+<div class="carousel">
+  <img class="active" src="https://i5.walmartimages.com/seo/Lavender-Spa-Gifts-Set-11-Pcs-Bath-Gift-Set-for-Women-Relaxing-Spa-Gifts-Home-Spa-Products-Birthday-Gifts-for-Women-Valentine-s-Day_54a33960-b361-4dd0-892a-16116bc0b518.cda8a426e0420ad7560fab329cd247e7.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF" alt="Lavender Spa Gift Set">
+  <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT6sVXAAjXfSyBy2HRWE_Ec76usr8zWSZf_V8iPeecK62yEN9om_DRyWEBdgmO9SYD0I45lIlafHFeVRFCXm2Eqs9v76O5c" alt="Cozy Bath Set 2">
+  <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ7MwdL6T5ZIx4zSYVDkk3EwMNLhc9ntP_QNF4_n-ahdCR71c5g23RivTt4arxTf6BdxjdPTO9gLavR6-WAFiD1BeA-3pPw" alt="Essential Oils Set">
+  <div class="carousel-buttons">
+    <button id="prev">&#10094;</button>
+    <button id="next">&#10095;</button>
+  </div>
+</div>
+
+<!-- Products Grid -->
+<section class="products">
+  <div class="product-card">
+    <img src="https://i5.walmartimages.com/seo/Lavender-Spa-Gifts-Set-11-Pcs-Bath-Gift-Set-for-Women-Relaxing-Spa-Gifts-Home-Spa-Products-Birthday-Gifts-for-Women-Valentine-s-Day_54a33960-b361-4dd0-892a-16116bc0b518.cda8a426e0420ad7560fab329cd247e7.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF" alt="Lavender Spa Gift Set">
+    <h3>Lavender Spa Gift Set</h3>
+    <p>$49.99</p>
+    <button>Buy Now</button>
+  </div>
+  <div class="product-card">
+    <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT6sVXAAjXfSyBy2HRWE_Ec76usr8zWSZf_V8iPeecK62yEN9om_DRyWEBdgmO9SYD0I45lIlafHFeVRFCXm2Eqs9v76O5c" alt="Relaxing Bath Set">
+    <h3>Relaxing Bath Set</h3>
+    <p>$39.99</p>
+    <button>Buy Now</button>
+  </div>
+  <div class="product-card">
+    <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ7MwdL6T5ZIx4zSYVDkk3EwMNLhc9ntP_QNF4_n-ahdCR71c5g23RivTt4arxTf6BdxjdPTO9gLavR6-WAFiD1BeA-3pPw" alt="Essential Oils Set">
+    <h3>Essential Oils Set</h3>
+    <p>$29.99</p>
+    <button>Buy Now</button>
+  </div>
+  <div class="product-card">
+    <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRXJFo4t2wQvOAmn8iATqc58CBw6_VI7XaFthpRsEOCbJx4geynp5VfAxnVq45lgqdNm7bbA9s7Rk93xX0eBVszPe5QxBxU" alt="Luxury Bath Bombs">
+    <h3>Luxury Bath Bombs</h3>
+    <p>$24.99</p>
+    <button>Buy Now</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 Meenakshi G | Cozy Spa Portfolio</p>
+</footer>
+
+<!-- Carousel JS -->
+<script>
+const slides = document.querySelectorAll('.carousel img');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+let current = 0;
+
+function showSlide(index){
+  slides.forEach((img, i) => img.classList.remove('active'));
+  slides[index].classList.add('active');
+}
+
+prevBtn.addEventListener('click', () => {
+  current = (current - 1 + slides.length) % slides.length;
+  showSlide(current);
+});
+nextBtn.addEventListener('click', () => {
+  current = (current + 1) % slides.length;
+  showSlide(current);
+});
+
+// Auto-slide every 5 seconds
+setInterval(() => {
+  current = (current + 1) % slides.length;
+  showSlide(current);
+}, 5000);
+</script>
+
+</body>
+</html>
